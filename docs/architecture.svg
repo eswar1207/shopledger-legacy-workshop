@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">ShopLedger architecture</title>
+  <desc id="desc">The browser uses server.js, which mounts four API routers. The module map shows every library and the JSON store. The numbered checkout path shows order creation from browser submission through the persisted order and HTTP 201 response.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#476279"/>
+    </marker>
+    <style>
+      text{font-family:Segoe UI,Arial,sans-serif;fill:#172c40}
+      .title{font-size:34px;font-weight:700}
+      .section{font-size:16px;font-weight:700;letter-spacing:1px;fill:#32616c}
+      .label{font-size:19px;font-weight:700}
+      .file{font-family:Consolas,monospace;font-size:17px;font-weight:700}
+      .small{font-size:15px;fill:#456074}
+      .card{fill:#fff;stroke:#c4d3db;stroke-width:1.5}
+      .order{fill:#e3f4f0;stroke:#519185;stroke-width:1.5}
+      .arrow{fill:none;stroke:#476279;stroke-width:1.8;marker-end:url(#arrow)}
+      .bus{fill:none;stroke:#476279;stroke-width:1.8}
+    </style>
+  </defs>
+  <rect width="1200" height="820" fill="#f3f7f8"/>
+  <text x="40" y="62" class="title">ShopLedger architecture</text>
+
+  <rect x="40" y="100" width="342" height="66" rx="9" class="card"/>
+  <text x="58" y="126" class="label">Browser UI</text>
+  <text x="58" y="149" class="small">public/index.html · js/app.js · css/style.css</text>
+  <path d="M382 133H426" class="arrow"/>
+
+  <rect x="428" y="100" width="342" height="66" rx="9" class="card"/>
+  <text x="446" y="126" class="file">server.js</text>
+  <text x="446" y="149" class="small">Static UI · JSON API · printable invoice route</text>
+  <path d="M770 133H814" class="arrow"/>
+
+  <rect x="816" y="100" width="344" height="66" rx="9" class="card"/>
+  <text x="834" y="126" class="file">lib/invoice.js</text>
+  <text x="834" y="149" class="small">GET /orders/:id/invoice renders printable HTML</text>
+
+  <path d="M599 166V187H175M599 187H1025" class="bus"/>
+  <path d="M175 187V218" class="arrow"/>
+  <path d="M458 187V218" class="arrow"/>
+  <path d="M741 187V218" class="arrow"/>
+  <path d="M1025 187V218" class="arrow"/>
+  <rect x="40" y="220" width="270" height="83" rx="9" class="card"/>
+  <rect x="323" y="220" width="270" height="83" rx="9" class="order"/>
+  <rect x="606" y="220" width="270" height="83" rx="9" class="card"/>
+  <rect x="890" y="220" width="270" height="83" rx="9" class="card"/>
+  <g class="file">
+    <text x="56" y="248">routes/products.js</text>
+    <text x="339" y="248">routes/orders.js</text>
+    <text x="622" y="248">routes/customers.js</text>
+    <text x="906" y="248">routes/reports.js</text>
+  </g>
+  <g class="small">
+    <text x="56" y="277">Catalog and active coupons</text>
+    <text x="339" y="277">Create, list, view, and cancel</text>
+    <text x="622" y="277">Customer accounts and settlements</text>
+    <text x="906" y="273">Dashboard, GST reconciliation,</text>
+    <text x="906" y="292">cart preview, and admin export</text>
+  </g>
+
+  <text x="40" y="343" class="section">LIBRARY MODULES AND DATA</text>
+  <rect x="40" y="359" width="270" height="153" rx="9" class="card"/>
+  <rect x="323" y="359" width="270" height="153" rx="9" class="card"/>
+  <rect x="606" y="359" width="270" height="153" rx="9" class="card"/>
+  <rect x="890" y="359" width="270" height="153" rx="9" class="card"/>
+  <g class="file">
+    <text x="56" y="388">lib/inventory.js</text>
+    <text x="56" y="433">lib/orders.js</text>
+    <text x="56" y="478">lib/dates.js</text>
+    <text x="339" y="388">lib/pricing.js</text>
+    <text x="339" y="433">lib/coupons.js</text>
+    <text x="339" y="478">lib/tax.js</text>
+    <text x="622" y="388">lib/ledger.js</text>
+    <text x="622" y="433">lib/reports.js</text>
+    <text x="622" y="478">config.js</text>
+    <text x="906" y="388">lib/store.js</text>
+    <text x="906" y="478">data/db.json</text>
+  </g>
+  <g class="small">
+    <text x="56" y="409">Stock checks and deductions</text>
+    <text x="56" y="454">Order records and cancellation</text>
+    <text x="56" y="499">Date formatting and normalization</text>
+    <text x="339" y="409">Subtotal, discount, GST, and total</text>
+    <text x="339" y="454">Coupon validation and discounts</text>
+    <text x="339" y="499">GST rates and CGST/SGST split</text>
+    <text x="622" y="409">Khata balances and settlements</text>
+    <text x="622" y="454">Dashboard and invoice comparison</text>
+    <text x="622" y="499">Shop, GST, inventory, and coupons</text>
+    <text x="906" y="409">JSON reads, writes, and audit events</text>
+    <text x="906" y="499">Catalog, orders, khata, and audit log</text>
+  </g>
+  <path d="M1025 420V453" class="arrow"/>
+
+  <text x="40" y="563" class="section">PLACING AN ORDER</text>
+  <rect x="40" y="580" width="347" height="83" rx="9" class="order"/>
+  <rect x="426" y="580" width="347" height="83" rx="9" class="order"/>
+  <rect x="813" y="580" width="347" height="83" rx="9" class="order"/>
+  <rect x="813" y="704" width="347" height="83" rx="9" class="order"/>
+  <rect x="426" y="704" width="347" height="83" rx="9" class="order"/>
+  <rect x="40" y="704" width="347" height="83" rx="9" class="order"/>
+  <g class="label">
+    <text x="57" y="608">1. Submit cart</text>
+    <text x="443" y="608">2. Read data and check stock</text>
+    <text x="830" y="608">3. Calculate totals</text>
+    <text x="830" y="732">4. Charge khata if selected</text>
+    <text x="443" y="732">5. Save the sale</text>
+    <text x="57" y="732">6. Return HTTP 201</text>
+  </g>
+  <g class="small">
+    <text x="57" y="635">Browser sends POST /api/orders</text>
+    <text x="443" y="633">store.js reads db.json. inventory.js checks</text>
+    <text x="443" y="652">sellable units using catalog data.</text>
+    <text x="830" y="633">coupons.js validates the code. pricing.js</text>
+    <text x="830" y="652">applies the discount and calls tax.js.</text>
+    <text x="830" y="757">ledger.js checks the credit limit and</text>
+    <text x="830" y="776">adds the sale to the customer balance.</text>
+    <text x="443" y="757">Deduct stock, add the order and audit</text>
+    <text x="443" y="776">event, then write db.json via store.js.</text>
+    <text x="57" y="757">Browser clears the cart and shows</text>
+    <text x="57" y="776">the invoice link.</text>
+  </g>
+  <path d="M387 622H424" class="arrow"/>
+  <path d="M773 622H811" class="arrow"/>
+  <path d="M987 663V702" class="arrow"/>
+  <path d="M813 746H775" class="arrow"/>
+  <path d="M426 746H389" class="arrow"/>
+</svg>
